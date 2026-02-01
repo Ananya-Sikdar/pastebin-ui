@@ -1,70 +1,83 @@
-# Getting Started with Create React App
+# Pastebin Lite – Full Stack Application
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Pastebin Lite is a simplified Pastebin-like web application that allows users to quickly store and share text content using a generated shareable link. Each paste may optionally expire based on time (TTL) or number of views.
 
-## Available Scripts
+This project was implemented as part of a **Full Stack Developer take-home assignment**, focusing on backend correctness, clean API design, and real-world deployment.
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## 🚀 Live Deployment
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **Frontend (Vercel)**  
+  https://pastebin-ui-eta.vercel.app/
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- **Backend (Render)**  
+  https://pastebin-backend-2gjv.onrender.com
 
-### `npm test`
+- **Health Check**  
+  https://pastebin-backend-2gjv.onrender.com/api/healthz
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+  ---
 
-### `npm run build`
+## 📌 Project Description
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+The application allows users to:
+- Create text pastes without authentication
+- Generate a unique, shareable URL for each paste
+- Optionally expire pastes:
+  - After a fixed duration (TTL in seconds)
+  - After a fixed number of views
+- Prevent access to expired or exhausted pastes
+- Access a simple UI backed by robust APIs
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+The system is fully deployed using free-tier cloud services and is suitable for automated evaluation.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+---
 
-### `npm run eject`
+## 🧱 Architecture Overview
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+- The **frontend** is a thin React UI responsible for input and display
+- The **backend** handles all business logic, validation, expiry rules, and persistence
+- The **database** stores paste content and metadata
+- The frontend is stateless; the backend is the single source of truth
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Backen Repo -- https://github.com/Ananya-Sikdar/pastebin-backend
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+---
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## 🛠 Tech Stack
 
-## Learn More
+### Frontend
+- React.js (Create React App)
+- JavaScript (ES6+)
+- HTML & CSS
+- Hosted on **Vercel**
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Backend
+- Java 17
+- Spring Boot
+- Spring Web, Spring Data JPA
+- Docker
+- Hosted on **Render**
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Database
+- PostgreSQL
+- Hosted on **Neon (serverless PostgreSQL)**
 
-### Code Splitting
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+---
 
-### Analyzing the Bundle Size
+## ✨ Features
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+- Create and share text pastes
+- Optional expiry by time (TTL)
+- Optional expiry by view count
+- Shareable public URLs
+- HTML-safe rendering (prevents XSS)
+- Clean API responses
+- Health check endpoint
+- Fully Dockerized backend
+- Production-ready deployment
 
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+---
